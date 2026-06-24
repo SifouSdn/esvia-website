@@ -1,0 +1,111 @@
+---
+import '../styles/global.css';
+import { getLangFromUrl, useTranslations, alternateLangPath } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const trHref = new URL(alternateLangPath(Astro.url, 'tr'), Astro.site).href;
+const enHref = new URL(alternateLangPath(Astro.url, 'en'), Astro.site).href;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{t('meta.title')}</title>
+    <meta name="description" content={t('meta.description')} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="tr" href={trHref} />
+    <link rel="alternate" hreflang="en" href={enHref} />
+    <link rel="alternate" hreflang="x-default" href={trHref} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t('meta.title')} />
+    <meta property="og:description" content={t('meta.description')} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'tr' ? 'tr_TR' : 'en_US'} />
+    <meta property="og:site_name" content="EsVia Suit Apart" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    />
+
+    <!-- Local business structured data -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'LodgingBusiness',
+      name: 'EsVia Suit Apart',
+      description: t('meta.description'),
+      url: 'https://www.esvia.com.tr',
+      telephone: '+90 537 347 54 84',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Tunalı Mahallesi, Çavuş Sokak No:24',
+        addressLocality: 'Tepebaşı',
+        addressRegion: 'Eskişehir',
+        addressCountry: 'TR',
+      },
+      amenityFeature: [
+        { '@type': 'LocationFeatureSpecification', name: 'Free WiFi', value: true },
+        { '@type': 'LocationFeatureSpecification', name: 'Fitness Center', value: true },
+        { '@type': 'LocationFeatureSpecification', name: 'Laundry', value: true },
+        { '@type': 'LocationFeatureSpecification', name: '24/7 Security', value: true },
+      ],
+    })} />
+  </head>
+  <body>
+    <slot />
+
+    <script>
+      // Reveal-on-scroll
+      const els = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-visible');
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // Header shadow on scroll
+      const header = document.getElementById('site-header');
+      const onScroll = () => {
+        if (!header) return;
+        header.classList.toggle('scrolled', window.scrollY > 12);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // Mobile menu toggle
+      const burger = document.getElementById('burger');
+      const mobileMenu = document.getElementById('mobile-menu');
+      burger?.addEventListener('click', () => {
+        const open = mobileMenu?.classList.toggle('hidden') === false;
+        burger.setAttribute('aria-expanded', String(open));
+      });
+      mobileMenu?.querySelectorAll('a').forEach((a) =>
+        a.addEventListener('click', () => mobileMenu.classList.add('hidden'))
+      );
+    </script>
+  </body>
+</html>

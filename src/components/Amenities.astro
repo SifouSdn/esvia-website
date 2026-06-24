@@ -1,0 +1,56 @@
+---
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const paths: Record<string, string> = {
+  wifi: 'M5 12.55a11 11 0 0114 0M8.5 16.11a6 6 0 017 0M2 8.82a15 15 0 0120 0M12 20h.01',
+  gym: 'M6.5 6.5l11 11M21 21l-1-1M3 3l1 1M18 22l4-4M2 6l4-4M20 8l-4-4M8 20l-4-4',
+  laundry: 'M3 3h18v18H3zM3 8h18M7 5.5h.01M10 5.5h.01M12 17a4 4 0 100-8 4 4 0 000 8z',
+  security: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z',
+  hotwater: 'M12 2.69l5.66 5.66a8 8 0 11-11.31 0zM9 14a3 3 0 006 0',
+  elevator: 'M5 3h14v18H5zM12 7l-2 2h4l-2-2M12 17l-2-2h4l-2 2',
+  building: 'M3 21V7l9-4 9 4v14M9 21v-5h6v5M7 10h.01M11 10h.01M15 10h.01M7 14h.01M11 14h.01M15 14h.01',
+  parcel: 'M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16zM3.27 6.96L12 12l8.73-5.04M12 22V12',
+  social: 'M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75',
+};
+
+const items = [
+  { title: t('amenities.1.title'), body: t('amenities.1.body'), icon: 'wifi' },
+  { title: t('amenities.2.title'), body: t('amenities.2.body'), icon: 'gym' },
+  { title: t('amenities.3.title'), body: t('amenities.3.body'), icon: 'laundry' },
+  { title: t('amenities.4.title'), body: t('amenities.4.body'), icon: 'security' },
+  { title: t('amenities.5.title'), body: t('amenities.5.body'), icon: 'hotwater' },
+  { title: t('amenities.6.title'), body: t('amenities.6.body'), icon: 'elevator' },
+  { title: t('amenities.7.title'), body: t('amenities.7.body'), icon: 'building' },
+  { title: t('amenities.8.title'), body: t('amenities.8.body'), icon: 'parcel' },
+  { title: t('amenities.9.title'), body: t('amenities.9.body'), icon: 'social' },
+];
+---
+
+<section id="amenities" class="py-20 lg:py-28">
+  <div class="container-x">
+    <div class="mx-auto max-w-2xl text-center reveal">
+      <span class="kicker">{t('amenities.kicker')}</span>
+      <h2 class="section-title mt-4">{t('amenities.title')}</h2>
+      <p class="mt-4 text-lg text-ink/65">{t('amenities.subtitle')}</p>
+    </div>
+
+    <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((it, i) => (
+        <div class="card reveal group hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift" style={`transition-delay:${(i % 3) * 70}ms`}>
+          <div class="flex items-start gap-4">
+            <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-700 transition-colors group-hover:bg-brand-600 group-hover:text-white">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={paths[it.icon]}/></svg>
+            </span>
+            <div>
+              <h3 class="font-display text-lg font-semibold text-ink">{it.title}</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-ink/60">{it.body}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

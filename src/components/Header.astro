@@ -1,0 +1,73 @@
+---
+import { getLangFromUrl, useTranslations, localizedPath } from '../i18n/utils';
+import LangToggle from './LangToggle.astro';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const home = localizedPath(lang);
+
+const links = [
+  { href: '#about', label: t('nav.about') },
+  { href: '#rooms', label: t('nav.rooms') },
+  { href: '#amenities', label: t('nav.amenities') },
+  { href: '#location', label: t('nav.location') },
+  { href: '#faq', label: t('nav.faq') },
+  { href: '#contact', label: t('nav.contact') },
+];
+---
+
+<header
+  id="site-header"
+  class="fixed inset-x-0 top-0 z-50 transition-all duration-300 [&.scrolled]:bg-[#fbfaf7]/85 [&.scrolled]:shadow-soft [&.scrolled]:backdrop-blur-lg"
+>
+  <nav class="container-x flex h-20 items-center justify-between">
+    <!-- Logo -->
+    <a href={home} class="flex items-center gap-2.5" aria-label="EsVia Suit Apart">
+      <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-600 font-display text-xl font-bold text-white">E</span>
+      <span class="flex flex-col leading-none">
+        <span class="font-display text-lg font-bold tracking-tight text-ink">EsVia</span>
+        <span class="text-[0.62rem] font-semibold uppercase tracking-[0.25em] text-brand-600">Suit Apart</span>
+      </span>
+    </a>
+
+    <!-- Desktop nav -->
+    <ul class="hidden items-center gap-1 lg:flex">
+      {links.map((l) => (
+        <li>
+          <a href={l.href} class="rounded-full px-3.5 py-2 text-sm font-medium text-ink/70 transition-colors hover:bg-ink/[0.04] hover:text-ink">{l.label}</a>
+        </li>
+      ))}
+    </ul>
+
+    <!-- Right cluster -->
+    <div class="flex items-center gap-3">
+      <LangToggle />
+      <a href="#contact" class="btn-primary hidden sm:inline-flex">{t('nav.reserve')}</a>
+
+      <!-- Burger -->
+      <button
+        id="burger"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="grid h-10 w-10 place-items-center rounded-xl border border-ink/10 bg-white/70 lg:hidden"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden border-t border-ink/5 bg-[#fbfaf7]/95 backdrop-blur-lg lg:hidden">
+    <ul class="container-x flex flex-col gap-1 py-4">
+      {links.map((l) => (
+        <li>
+          <a href={l.href} class="block rounded-xl px-4 py-3 text-base font-medium text-ink/80 hover:bg-ink/[0.04]">{l.label}</a>
+        </li>
+      ))}
+      <li class="pt-2">
+        <a href="#contact" class="btn-primary w-full">{t('nav.reserve')}</a>
+      </li>
+    </ul>
+  </div>
+</header>

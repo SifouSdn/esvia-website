@@ -1,0 +1,71 @@
+---
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const address = 'Tunalı Mahallesi, Çavuş Sokak No:24, Tepebaşı, Eskişehir';
+const mapsQuery = encodeURIComponent(address);
+const mapsLink = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
+const mapsEmbed = `https://maps.google.com/maps?q=${mapsQuery}&hl=${lang}&z=15&output=embed`;
+
+const unis = [
+  { name: t('location.uni.1.name'), time: t('location.uni.1.time') },
+  { name: t('location.uni.2.name'), time: t('location.uni.2.time') },
+  { name: t('location.uni.3.name'), time: t('location.uni.3.time') },
+];
+---
+
+<section id="location" class="bg-white py-20 lg:py-28">
+  <div class="container-x">
+    <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
+      <div class="reveal">
+        <span class="kicker">{t('location.kicker')}</span>
+        <h2 class="section-title mt-4">{t('location.title')}</h2>
+        <p class="mt-5 text-lg leading-relaxed text-ink/70">{t('location.body')}</p>
+
+        <ul class="mt-8 space-y-3">
+          {unis.map((u) => (
+            <li class="flex items-center justify-between rounded-2xl border border-ink/[0.07] bg-[#fbfaf7] px-5 py-4">
+              <span class="flex items-center gap-3 font-semibold text-ink">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#11857a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5zM6 12v5c0 1 2.5 3 6 3s6-2 6-3v-5"/></svg>
+                {u.name}
+              </span>
+              <span class="rounded-full bg-brand-50 px-3 py-1 text-xs font-bold text-brand-700">{u.time}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div class="mt-6 flex flex-wrap items-center gap-4">
+          <a href={mapsLink} target="_blank" rel="noopener" class="btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            {t('location.map.cta')}
+          </a>
+          <p class="flex items-center gap-2 text-sm font-medium text-ink/60">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8902f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            {t('location.transit')}
+          </p>
+        </div>
+      </div>
+
+      <div class="reveal overflow-hidden rounded-3xl border border-ink/[0.08] shadow-soft">
+        <iframe
+          title="EsVia Suit Apart — Google Maps"
+          src={mapsEmbed}
+          width="100%"
+          height="420"
+          style="border:0;"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+        <div class="flex items-start gap-3 bg-white px-5 py-4">
+          <svg width="20" height="20" class="mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#11857a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-ink/40">{t('location.address.label')}</p>
+            <p class="text-sm font-medium text-ink/80">{t('location.address.value')}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

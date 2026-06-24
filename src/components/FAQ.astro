@@ -1,0 +1,42 @@
+---
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const faqs = [
+  { q: t('faq.q1'), a: t('faq.a1') },
+  { q: t('faq.q2'), a: t('faq.a2') },
+  { q: t('faq.q3'), a: t('faq.a3') },
+  { q: t('faq.q4'), a: t('faq.a4') },
+  { q: t('faq.q5'), a: t('faq.a5') },
+  { q: t('faq.q6'), a: t('faq.a6') },
+  { q: t('faq.q7'), a: t('faq.a7') },
+  { q: t('faq.q8'), a: t('faq.a8') },
+  { q: t('faq.q9'), a: t('faq.a9') },
+];
+---
+
+<section id="faq" class="py-20 lg:py-28">
+  <div class="container-x">
+    <div class="mx-auto max-w-2xl text-center reveal">
+      <span class="kicker">{t('faq.kicker')}</span>
+      <h2 class="section-title mt-4">{t('faq.title')}</h2>
+      <p class="mt-4 text-lg text-ink/65">{t('faq.subtitle')}</p>
+    </div>
+
+    <div class="mx-auto mt-12 max-w-3xl space-y-3">
+      {faqs.map((f, i) => (
+        <details class="faq reveal group rounded-2xl border border-ink/[0.08] bg-white px-6 transition-colors open:border-brand-200 open:shadow-soft" style={`transition-delay:${(i % 4) * 50}ms`}>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left">
+            <span class="font-display text-lg font-semibold text-ink">{f.q}</span>
+            <span class="faq-icon grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-700 transition-transform duration-300">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <p class="pb-5 text-[0.95rem] leading-relaxed text-ink/65">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

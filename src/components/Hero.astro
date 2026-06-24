@@ -1,0 +1,78 @@
+---
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const stats = [
+  { value: t('hero.stat.1.value'), label: t('hero.stat.1.label') },
+  { value: t('hero.stat.2.value'), label: t('hero.stat.2.label') },
+  { value: t('hero.stat.3.value'), label: t('hero.stat.3.label') },
+];
+---
+
+<section class="relative overflow-hidden pt-28 pb-20 sm:pt-32 lg:pt-40 lg:pb-28">
+  <div class="mesh pointer-events-none absolute inset-0 -z-10"></div>
+  <div class="pointer-events-none absolute -right-24 top-24 -z-10 h-80 w-80 rounded-full bg-gold-200/40 blur-3xl"></div>
+
+  <div class="container-x grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
+    <!-- Copy -->
+    <div>
+      <span class="kicker animate-fade-up">
+        <span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span>
+        {t('hero.badge')}
+      </span>
+      <h1 class="mt-5 font-display text-4xl font-semibold leading-[1.05] tracking-tight text-ink animate-fade-up sm:text-5xl lg:text-6xl" style="animation-delay:.05s">
+        {t('hero.title').split('\n').map((line, i) => (
+          <span class="block">{i === 1 ? <span class="text-brand-600">{line}</span> : line}</span>
+        ))}
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink/70 animate-fade-up" style="animation-delay:.1s">
+        {t('hero.subtitle')}
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-3 animate-fade-up" style="animation-delay:.15s">
+        <a href="#contact" class="btn-gold">{t('hero.cta.primary')}</a>
+        <a href="#rooms" class="btn-outline">{t('hero.cta.secondary')}</a>
+      </div>
+
+      <!-- Stats -->
+      <dl class="mt-12 grid max-w-lg grid-cols-3 gap-6 animate-fade-up" style="animation-delay:.2s">
+        {stats.map((s) => (
+          <div>
+            <dt class="font-display text-3xl font-bold text-brand-700">{s.value}</dt>
+            <dd class="mt-1 text-xs font-medium leading-snug text-ink/55">{s.label}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <!-- Visual -->
+    <div class="relative animate-fade-up" style="animation-delay:.12s">
+      <div class="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-ink/[0.06] bg-gradient-to-br from-brand-100 via-white to-gold-100 shadow-lift">
+        <!-- Replace with a real room photo: drop an image in /public and use <img> here -->
+        <div class="absolute inset-0 grid place-items-center p-8 text-center">
+          <div>
+            <div class="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-2xl bg-white/70 shadow-soft">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#11857a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></svg>
+            </div>
+            <p class="font-display text-2xl font-semibold text-ink/80">EsVia Suit Apart</p>
+            <p class="mt-1 text-sm text-ink/50">Eskişehir</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating card -->
+      <div class="absolute -bottom-6 -left-6 hidden rounded-2xl border border-ink/[0.06] bg-white/95 p-4 shadow-lift backdrop-blur animate-float sm:block">
+        <div class="flex items-center gap-3">
+          <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-100 text-brand-700">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+          </span>
+          <div class="leading-tight">
+            <p class="text-sm font-bold text-ink">{t('trust.title')}</p>
+            <p class="text-xs text-ink/55">{t('trust.electric')} · {t('trust.internet')}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

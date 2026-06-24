@@ -1,0 +1,15 @@
+---
+import { getLangFromUrl, alternateLangPath } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const trPath = alternateLangPath(Astro.url, 'tr');
+const enPath = alternateLangPath(Astro.url, 'en');
+const base = 'px-2.5 py-1 rounded-full text-xs font-bold transition-colors';
+const active = 'bg-ink text-white';
+const idle = 'text-ink/60 hover:text-ink';
+---
+
+<div class="inline-flex items-center gap-0.5 rounded-full border border-ink/10 bg-white/70 p-0.5 backdrop-blur" role="group" aria-label="Language / Dil">
+  <a href={trPath} hreflang="tr" aria-current={lang === 'tr' ? 'true' : undefined} class={`${base} ${lang === 'tr' ? active : idle}`}>TR</a>
+  <a href={enPath} hreflang="en" aria-current={lang === 'en' ? 'true' : undefined} class={`${base} ${lang === 'en' ? active : idle}`}>EN</a>
+</div>

@@ -1,0 +1,42 @@
+---
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const pillars = [
+  { title: t('about.pillar.1.title'), body: t('about.pillar.1.body'), icon: 'sparkle' },
+  { title: t('about.pillar.2.title'), body: t('about.pillar.2.body'), icon: 'sofa' },
+  { title: t('about.pillar.3.title'), body: t('about.pillar.3.body'), icon: 'shield' },
+];
+
+const paths: Record<string, string> = {
+  sparkle: 'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z',
+  sofa: 'M4 11V8a2 2 0 012-2h12a2 2 0 012 2v3M2 16a2 2 0 012-2h16a2 2 0 012 2v3M4 19v2M20 19v2',
+  shield: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3zM9 12l2 2 4-4',
+};
+---
+
+<section id="about" class="py-20 lg:py-28">
+  <div class="container-x">
+    <div class="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+      <div class="reveal">
+        <span class="kicker">{t('about.kicker')}</span>
+        <h2 class="section-title mt-4">{t('about.title')}</h2>
+        <p class="mt-5 text-lg leading-relaxed text-ink/70">{t('about.body')}</p>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-3">
+        {pillars.map((p, i) => (
+          <div class="card reveal hover:-translate-y-1 hover:shadow-lift" style={`transition-delay:${i * 80}ms`}>
+            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-brand-50 text-brand-700">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={paths[p.icon]}/></svg>
+            </span>
+            <h3 class="mt-5 font-display text-xl font-semibold text-ink">{p.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink/60">{p.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
